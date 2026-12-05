@@ -1169,18 +1169,22 @@
         </div>
       </div>
 
-      <div class="card-dark rounded-2xl p-4 border border-[#75020f] flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-sm">
-        <div class="space-y-0.5">
-          <div class="font-black text-amber-300 flex items-center gap-1.5">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Live Client Sync &amp; Publish
+      <div class="card-dark rounded-2xl p-4 border border-[#C4A56E]/35 flex flex-col xl:flex-row xl:items-center justify-between gap-3 text-sm">
+        <div class="space-y-1">
+          <div class="font-black text-[#E6D2AB] flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Live Client Sync &amp; Publish</span>
+            <span id="pb-cloud-sync-status" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#1C1812] border border-[#C4A56E]/30 text-[#D5BC8E]">Not Connected</span>
           </div>
-          <p class="text-xs text-slate-300">Netlify / GitHub Pages + <strong>Supabase</strong> (table: <code>app_state</code>) ya Firebase RTDB URL se live sync karein, ya <strong>Download Live Client HTML</strong> export karein.</p>
+          <p class="text-xs text-[#DDD0BA]">Netlify / GitHub Pages + <strong>Supabase</strong> (table: <code>app_state</code>) ya Firebase RTDB URL se live sync karein, ya <strong>Download Live Client HTML</strong> / <strong>Live Client Link</strong> share karein.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <input id="pb-cloud-sync-url" type="url" placeholder="Supabase URL (https://xxx.supabase.co) ya Firebase .json" class="w-52 sm:w-60 px-3 py-2 rounded-lg bg-[#19171b] border border-[#51080d] text-xs text-white placeholder-slate-400">
-          <input id="pb-supabase-key" type="password" placeholder="Supabase Anon Key (optional)" class="w-44 sm:w-48 px-3 py-2 rounded-lg bg-[#19171b] border border-[#51080d] text-xs text-white placeholder-slate-400">
-          <button id="btn-save-cloud-sync" type="button" class="px-3 py-2 rounded-lg bg-[#2b0307] hover:bg-[#51080d] border border-[#75020f] text-amber-300 text-xs font-bold">Connect Sync</button>
-          <button id="btn-publish-client-html" type="button" class="px-3.5 py-2 rounded-lg btn-crimson text-white text-xs font-bold flex items-center gap-1.5">
+          <input id="pb-cloud-sync-url" type="url" placeholder="Supabase URL (https://xxx.supabase.co)" class="w-52 sm:w-60 px-3 py-2 rounded-lg bg-[#12100C] border border-[#C4A56E]/35 text-xs text-[#FDF3DF] placeholder-[#9D8D72]">
+          <input id="pb-supabase-key" type="password" placeholder="Supabase Anon / Publishable Key" class="w-44 sm:w-52 px-3 py-2 rounded-lg bg-[#12100C] border border-[#C4A56E]/35 text-xs text-[#FDF3DF] placeholder-[#9D8D72]">
+          <button id="btn-save-cloud-sync" type="button" class="px-3.5 py-2 rounded-lg bg-[#1C1812] hover:bg-[#2A2319] border border-[#C4A56E]/50 text-[#E6D2AB] text-xs font-bold cursor-pointer">Connect Sync</button>
+          <button id="btn-copy-live-link" type="button" class="px-3 py-2 rounded-lg bg-[#1C1812] hover:bg-[#2A2319] border border-[#C4A56E]/40 text-[#FDF3DF] text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="link" class="w-3.5 h-3.5"></i> Copy Live Link
+          </button>
+          <button id="btn-publish-client-html" type="button" class="px-3.5 py-2 rounded-lg btn-crimson text-xs font-bold flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Download Live Client HTML
           </button>
         </div>
@@ -2211,6 +2215,7 @@
         const db = await openCuDb();
         const tx = db.transaction('updates', 'readwrite');
         tx.objectStore('updates').put(item);
+        if (typeof notifyLiveSync === 'function') notifyLiveSync();
       } catch (e) {}
     }
     async function deleteCuItem(id) {
@@ -2218,6 +2223,7 @@
         const db = await openCuDb();
         const tx = db.transaction('updates', 'readwrite');
         tx.objectStore('updates').delete(id);
+        if (typeof notifyLiveSync === 'function') notifyLiveSync();
       } catch (e) {}
     }
 
@@ -2419,7 +2425,7 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction(PB_PROP_STORE, 'readwrite');
         tx.objectStore(PB_PROP_STORE).put(item);
-        tx.oncomplete = () => resolve();
+        tx.oncomplete = () => { if (typeof notifyLiveSync === 'function') notifyLiveSync(); resolve(); };
         tx.onerror = () => reject(tx.error);
       });
     }
@@ -2429,7 +2435,7 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction(PB_PROP_STORE, 'readwrite');
         tx.objectStore(PB_PROP_STORE).delete(id);
-        tx.oncomplete = () => resolve();
+        tx.oncomplete = () => { if (typeof notifyLiveSync === 'function') notifyLiveSync(); resolve(); };
         tx.onerror = () => reject(tx.error);
       });
     }
@@ -3175,7 +3181,7 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction('brochures', 'readwrite');
         tx.objectStore('brochures').put(proj);
-        tx.oncomplete = () => resolve();
+        tx.oncomplete = () => { if (typeof notifyLiveSync === 'function') notifyLiveSync(); resolve(); };
         tx.onerror = () => reject(tx.error);
       });
     }
@@ -3185,7 +3191,7 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction('brochures', 'readwrite');
         tx.objectStore('brochures').delete(id);
-        tx.oncomplete = () => resolve();
+        tx.oncomplete = () => { if (typeof notifyLiveSync === 'function') notifyLiveSync(); resolve(); };
         tx.onerror = () => reject(tx.error);
       });
     }
@@ -4447,7 +4453,7 @@
         try { return JSON.parse(localStorage.getItem(CUSTOM_SIZES_KEY) || '{}'); } catch (e) { return {}; }
       }
       function saveCustomSizesObj(obj) {
-        try { localStorage.setItem(CUSTOM_SIZES_KEY, JSON.stringify(obj)); } catch (e) {}
+        try { localStorage.setItem(CUSTOM_SIZES_KEY, JSON.stringify(obj)); if (typeof notifyLiveSync === 'function') notifyLiveSync(); } catch (e) {}
       }
 
       function applySavedSizesToLayout() {
@@ -4676,17 +4682,56 @@
 
 
     // =========================================================
-    // LIVE CLIENT SYNC ENGINE (CROSS-TAB + PUBLISHED HTML + CLOUD)
+    // LIVE CLIENT SYNC ENGINE (CROSS-TAB + PUBLISHED HTML + SUPABASE/FIREBASE)
     // =========================================================
     const PB_SYNC_CHANNEL = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('pb_live_sync_v1') : null;
     const PB_CLOUD_URL_KEY = 'pb_cloud_sync_url_v1';
     const PB_SUPA_KEY_STORAGE = 'pb_supabase_anon_key_v1';
+    let isHydratingFromCloud = false;
+
+    function normalizeCloudUrl(raw) {
+      let u = (raw || '').trim();
+      if (!u) return '';
+      if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+      u = u.replace(/\/rest\/v1.*$/i, '').replace(/\/+$/, '');
+      return u;
+    }
+
+    function buildSupabaseHeaders(supaKey, extra = {}) {
+      const h = Object.assign({}, extra);
+      if (supaKey) {
+        h['apikey'] = supaKey;
+        // Legacy JWT anon keys start with 'eyJ'; new sb_publishable_ keys fail if sent in Bearer Authorization
+        if (supaKey.startsWith('eyJ')) {
+          h['Authorization'] = 'Bearer ' + supaKey;
+        }
+      }
+      return h;
+    }
+
+    function setCloudSyncStatus(state, msg) {
+      const el = document.getElementById('pb-cloud-sync-status');
+      if (!el) return;
+      if (state === 'ok') {
+        el.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300';
+        el.textContent = '🟢 ' + msg;
+      } else if (state === 'err') {
+        el.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-950/80 border border-rose-500/50 text-rose-300';
+        el.textContent = '🔴 ' + msg;
+      } else if (state === 'busy') {
+        el.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-950/70 border border-amber-500/40 text-amber-200';
+        el.textContent = '⏳ ' + msg;
+      } else {
+        el.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#1C1812] border border-[#C4A56E]/30 text-[#D5BC8E]';
+        el.textContent = msg;
+      }
+    }
 
     async function collectFullAppSnapshot() {
       const snap = {
         publishedAt: Date.now(),
-        cloudUrl: localStorage.getItem(PB_CLOUD_URL_KEY) || '',
-        supaKey: localStorage.getItem(PB_SUPA_KEY_STORAGE) || '',
+        cloudUrl: normalizeCloudUrl(localStorage.getItem(PB_CLOUD_URL_KEY) || ''),
+        supaKey: (localStorage.getItem(PB_SUPA_KEY_STORAGE) || '').trim(),
         rate: localStorage.getItem('pb_web_rate_v1') || '',
         statuses: localStorage.getItem('pb_web_statuses_v1') || '',
         customSizes: localStorage.getItem('pb_raj_custom_sizes_v1') || '',
@@ -4696,38 +4741,57 @@
       return snap;
     }
 
+    async function replaceStoreItems(dbPromiseFn, storeName, items) {
+      try {
+        const db = await dbPromiseFn();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          store.clear();
+          for (const item of items) store.put(item);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
     async function hydrateFromSnapshot(snap, force = false) {
       if (!snap || typeof snap !== 'object') return;
       const lastHydrated = Number(localStorage.getItem('pb_last_hydrated_ts') || '0');
       if (!force && snap.publishedAt && snap.publishedAt <= lastHydrated) return;
-      if (snap.rate) {
-        localStorage.setItem('pb_web_rate_v1', String(snap.rate));
-        const rateInp = document.getElementById('buyer-rate-input');
-        const rateBadge = document.getElementById('active-rate-badge');
-        const rateRO = document.getElementById('active-rate-readonly-val');
-        const txt = '₹' + Number(snap.rate).toLocaleString('en-IN') + '/sq.ft.';
-        if (rateInp) rateInp.value = snap.rate;
-        if (rateBadge) rateBadge.textContent = txt;
-        if (rateRO) rateRO.textContent = txt;
+      isHydratingFromCloud = true;
+      try {
+        if (snap.rate) {
+          localStorage.setItem('pb_web_rate_v1', String(snap.rate));
+          const rateInp = document.getElementById('buyer-rate-input');
+          const rateBadge = document.getElementById('active-rate-badge');
+          const rateRO = document.getElementById('active-rate-readonly-val');
+          const txt = '₹' + Number(snap.rate).toLocaleString('en-IN') + '/sq.ft.';
+          if (rateInp) rateInp.value = snap.rate;
+          if (rateBadge) rateBadge.textContent = txt;
+          if (rateRO) rateRO.textContent = txt;
+        }
+        if (snap.statuses) {
+          localStorage.setItem('pb_web_statuses_v1', typeof snap.statuses === 'string' ? snap.statuses : JSON.stringify(snap.statuses));
+          if (typeof loadWebStatuses === 'function') loadWebStatuses();
+        }
+        if (snap.customSizes) {
+          localStorage.setItem('pb_raj_custom_sizes_v1', typeof snap.customSizes === 'string' ? snap.customSizes : JSON.stringify(snap.customSizes));
+          if (typeof applySavedSizesToLayout === 'function') applySavedSizesToLayout();
+        }
+        if (Array.isArray(snap.listings) && typeof openPropDB === 'function') {
+          await replaceStoreItems(openPropDB, PB_PROP_STORE, snap.listings);
+          if (typeof loadBrokerListings === 'function') await loadBrokerListings();
+        }
+        if (Array.isArray(snap.brochures) && typeof openBrochureDb === 'function') {
+          await replaceStoreItems(openBrochureDb, 'brochures', snap.brochures);
+          if (typeof loadCustomBrochures === 'function') await loadCustomBrochures();
+        }
+        if (snap.publishedAt) localStorage.setItem('pb_last_hydrated_ts', String(snap.publishedAt));
+        if (typeof renderMap === 'function') renderMap();
+      } finally {
+        isHydratingFromCloud = false;
       }
-      if (snap.statuses) {
-        localStorage.setItem('pb_web_statuses_v1', typeof snap.statuses === 'string' ? snap.statuses : JSON.stringify(snap.statuses));
-        if (typeof loadWebStatuses === 'function') loadWebStatuses();
-      }
-      if (snap.customSizes) {
-        localStorage.setItem('pb_raj_custom_sizes_v1', typeof snap.customSizes === 'string' ? snap.customSizes : JSON.stringify(snap.customSizes));
-        if (typeof applySavedSizesToLayout === 'function') applySavedSizesToLayout();
-      }
-      if (Array.isArray(snap.listings) && typeof saveBrokerListing === 'function') {
-        for (const item of snap.listings) { await saveBrokerListing(item); }
-        if (typeof loadBrokerListings === 'function') await loadBrokerListings();
-      }
-      if (Array.isArray(snap.brochures) && typeof saveCustomBrochure === 'function') {
-        for (const br of snap.brochures) { await saveCustomBrochure(br); }
-        if (typeof loadCustomBrochures === 'function') await loadCustomBrochures();
-      }
-      if (snap.publishedAt) localStorage.setItem('pb_last_hydrated_ts', String(snap.publishedAt));
-      if (typeof renderMap === 'function') renderMap();
     }
 
     function reloadLocalStateToUI() {
@@ -4751,39 +4815,96 @@
       } catch (e) {}
     }
 
+    async function pushCloudStateNow() {
+      const cloudUrl = normalizeCloudUrl(localStorage.getItem(PB_CLOUD_URL_KEY) || '');
+      const supaKey = (localStorage.getItem(PB_SUPA_KEY_STORAGE) || '').trim();
+      if (!cloudUrl) return { ok: false, message: 'URL missing' };
+      try {
+        const snap = await collectFullAppSnapshot();
+        if (supaKey || cloudUrl.includes('supabase.co')) {
+          if (!supaKey) return { ok: false, message: 'Supabase Anon/Publishable Key missing' };
+          const endpoint = cloudUrl + '/rest/v1/app_state?on_conflict=id';
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: buildSupabaseHeaders(supaKey, {
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates,return=representation'
+            }),
+            body: JSON.stringify({ id: 'main', data: snap, updated_at: new Date().toISOString() })
+          });
+          if (!res.ok) {
+            const errTxt = await res.text().catch(() => '');
+            let detail = `HTTP ${res.status}`;
+            try {
+              const j = JSON.parse(errTxt);
+              if (j && (j.message || j.error || j.hint)) detail = `${res.status}: ${j.message || j.error || j.hint}`;
+            } catch (e) { if (errTxt) detail = `${res.status}: ${errTxt.slice(0, 80)}`; }
+            setCloudSyncStatus('err', detail);
+            return { ok: false, message: detail };
+          }
+          const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          setCloudSyncStatus('ok', `Supabase Live Synced (${timeStr})`);
+          return { ok: true, message: 'Supabase Live Synced!' };
+        } else {
+          const res = await fetch(cloudUrl, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(snap)
+          });
+          if (!res.ok) {
+            const detail = `HTTP ${res.status}`;
+            setCloudSyncStatus('err', detail);
+            return { ok: false, message: detail };
+          }
+          const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          setCloudSyncStatus('ok', `Cloud Synced (${timeStr})`);
+          return { ok: true, message: 'Cloud Synced!' };
+        }
+      } catch (e) {
+        const detail = e && e.message ? e.message : 'Network/CORS error';
+        setCloudSyncStatus('err', detail);
+        return { ok: false, message: detail };
+      }
+    }
+
+    async function pullCloudStateNow(force = false) {
+      const cloudUrl = normalizeCloudUrl(localStorage.getItem(PB_CLOUD_URL_KEY) || '');
+      const supaKey = (localStorage.getItem(PB_SUPA_KEY_STORAGE) || '').trim();
+      if (!cloudUrl) return false;
+      try {
+        if (supaKey || cloudUrl.includes('supabase.co')) {
+          if (!supaKey) return false;
+          const endpoint = cloudUrl + '/rest/v1/app_state?id=eq.main&select=data,updated_at';
+          const res = await fetch(endpoint, { headers: buildSupabaseHeaders(supaKey) });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows[0] && rows[0].data) {
+              await hydrateFromSnapshot(rows[0].data, force);
+              return true;
+            }
+          }
+        } else {
+          const res = await fetch(cloudUrl);
+          if (res.ok) {
+            const snap = await res.json();
+            await hydrateFromSnapshot(snap, force);
+            return true;
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
     let syncPushTimer = null;
     function notifyLiveSync() {
+      if (isHydratingFromCloud) return;
       if (PB_SYNC_CHANNEL) {
         try { PB_SYNC_CHANNEL.postMessage({ type: 'pb_sync', ts: Date.now() }); } catch (e) {}
       }
-      const cloudUrl = localStorage.getItem(PB_CLOUD_URL_KEY) || '';
-      const supaKey = localStorage.getItem(PB_SUPA_KEY_STORAGE) || '';
+      const cloudUrl = normalizeCloudUrl(localStorage.getItem(PB_CLOUD_URL_KEY) || '');
       if (cloudUrl && typeof isAdmin === 'function' && isAdmin()) {
         clearTimeout(syncPushTimer);
-        syncPushTimer = setTimeout(async () => {
-          try {
-            const snap = await collectFullAppSnapshot();
-            if (supaKey || cloudUrl.includes('supabase.co')) {
-              const endpoint = cloudUrl.replace(/\/+$/, '') + '/rest/v1/app_state?on_conflict=id';
-              await fetch(endpoint, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'apikey': supaKey,
-                  'Authorization': 'Bearer ' + supaKey,
-                  'Prefer': 'resolution=merge-duplicates'
-                },
-                body: JSON.stringify({ id: 'main', data: snap, updated_at: new Date().toISOString() })
-              });
-            } else {
-              await fetch(cloudUrl, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(snap)
-              });
-            }
-          } catch (e) {}
-        }, 600);
+        syncPushTimer = setTimeout(() => { pushCloudStateNow(); }, 450);
       }
     }
     window.notifyLiveSync = notifyLiveSync;
@@ -4799,63 +4920,107 @@
       }
     });
 
-    // Hydrate from embedded #pb-published-state on load (for distributed Live Client HTML)
+    // Hydrate from #sb= Live Link, #pb-published-state, and Cloud (Supabase/Firebase)
     (async () => {
+      try {
+        const hashStr = window.location.hash || '';
+        const m = hashStr.match(/sb=([^&]+)/);
+        if (m && m[1]) {
+          const decoded = JSON.parse(atob(decodeURIComponent(m[1])));
+          if (decoded && decoded.u) localStorage.setItem(PB_CLOUD_URL_KEY, normalizeCloudUrl(decoded.u));
+          if (decoded && decoded.k) localStorage.setItem(PB_SUPA_KEY_STORAGE, decoded.k.trim());
+        }
+      } catch (e) {}
+
       let embeddedCloudUrl = '';
       let embeddedSupaKey = '';
       try {
         const el = document.getElementById('pb-published-state');
         if (el && el.textContent.trim().length > 2) {
           const snap = JSON.parse(el.textContent);
-          if (snap && snap.cloudUrl) embeddedCloudUrl = snap.cloudUrl;
-          if (snap && snap.supaKey) embeddedSupaKey = snap.supaKey;
+          if (snap && snap.cloudUrl) embeddedCloudUrl = normalizeCloudUrl(snap.cloudUrl);
+          if (snap && snap.supaKey) embeddedSupaKey = snap.supaKey.trim();
+          if (embeddedCloudUrl && !localStorage.getItem(PB_CLOUD_URL_KEY)) localStorage.setItem(PB_CLOUD_URL_KEY, embeddedCloudUrl);
+          if (embeddedSupaKey && !localStorage.getItem(PB_SUPA_KEY_STORAGE)) localStorage.setItem(PB_SUPA_KEY_STORAGE, embeddedSupaKey);
           if (snap && snap.publishedAt) await hydrateFromSnapshot(snap, false);
         }
       } catch (e) {}
-      // Pull from Cloud Sync URL (Supabase or Firebase RTDB)
-      try {
-        const cloudUrl = localStorage.getItem(PB_CLOUD_URL_KEY) || embeddedCloudUrl;
-        const supaKey = localStorage.getItem(PB_SUPA_KEY_STORAGE) || embeddedSupaKey;
-        const urlInp = document.getElementById('pb-cloud-sync-url');
-        const keyInp = document.getElementById('pb-supabase-key');
-        if (urlInp && cloudUrl) urlInp.value = cloudUrl;
-        if (keyInp && supaKey) keyInp.value = supaKey;
-        if (cloudUrl && !(typeof isAdmin === 'function' && isAdmin())) {
-          if (supaKey || cloudUrl.includes('supabase.co')) {
-            const endpoint = cloudUrl.replace(/\/+$/, '') + '/rest/v1/app_state?id=eq.main&select=data';
-            const res = await fetch(endpoint, { headers: { 'apikey': supaKey, 'Authorization': 'Bearer ' + supaKey } });
-            if (res.ok) {
-              const rows = await res.json();
-              if (Array.isArray(rows) && rows[0] && rows[0].data) await hydrateFromSnapshot(rows[0].data, false);
-            }
-          } else {
-            const res = await fetch(cloudUrl);
-            if (res.ok) {
-              const snap = await res.json();
-              await hydrateFromSnapshot(snap, false);
-            }
-          }
+
+      const cloudUrl = normalizeCloudUrl(localStorage.getItem(PB_CLOUD_URL_KEY) || embeddedCloudUrl);
+      const supaKey = (localStorage.getItem(PB_SUPA_KEY_STORAGE) || embeddedSupaKey || '').trim();
+      const urlInp = document.getElementById('pb-cloud-sync-url');
+      const keyInp = document.getElementById('pb-supabase-key');
+      if (urlInp && cloudUrl) urlInp.value = cloudUrl;
+      if (keyInp && supaKey) keyInp.value = supaKey;
+
+      if (cloudUrl) {
+        if (!(typeof isAdmin === 'function' && isAdmin())) {
+          await pullCloudStateNow(false);
+        } else {
+          setCloudSyncStatus('ok', supaKey ? 'Supabase Configured' : 'Cloud Configured');
         }
-      } catch (e) {}
+      }
+
+      setInterval(() => {
+        if (document.visibilityState === 'visible' && !(typeof isAdmin === 'function' && isAdmin())) {
+          pullCloudStateNow(false);
+        }
+      }, 15000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && !(typeof isAdmin === 'function' && isAdmin())) {
+          pullCloudStateNow(false);
+        }
+      });
     })();
 
     const btnSaveCloud = document.getElementById('btn-save-cloud-sync');
     if (btnSaveCloud) {
       btnSaveCloud.addEventListener('click', async () => {
         if (!requireAdmin('configure Cloud Sync')) return;
-        const val = (document.getElementById('pb-cloud-sync-url')?.value || '').trim();
+        const rawUrl = (document.getElementById('pb-cloud-sync-url')?.value || '').trim();
         const skey = (document.getElementById('pb-supabase-key')?.value || '').trim();
+        const val = normalizeCloudUrl(rawUrl);
         if (!val) {
           localStorage.removeItem(PB_CLOUD_URL_KEY);
           localStorage.removeItem(PB_SUPA_KEY_STORAGE);
+          setCloudSyncStatus('idle', 'Not Connected');
           showToast('Cloud Sync disconnected');
+          return;
+        }
+        const urlInp = document.getElementById('pb-cloud-sync-url');
+        if (urlInp) urlInp.value = val;
+        if (val.includes('supabase.co') && !skey) {
+          setCloudSyncStatus('err', 'Supabase Key daalein');
+          showToast('Supabase Anon / Publishable Key bhi enter karein');
           return;
         }
         localStorage.setItem(PB_CLOUD_URL_KEY, val);
         if (skey) localStorage.setItem(PB_SUPA_KEY_STORAGE, skey);
         else localStorage.removeItem(PB_SUPA_KEY_STORAGE);
-        notifyLiveSync();
-        showToast(skey ? 'Supabase Live Sync connected & pushed!' : 'Cloud Sync connected & pushed!');
+        setCloudSyncStatus('busy', 'Connecting...');
+        const res = await pushCloudStateNow();
+        if (res.ok) {
+          showToast(res.message);
+        } else {
+          showToast('Sync Failed: ' + res.message);
+        }
+      });
+    }
+
+    const btnCopyLiveLink = document.getElementById('btn-copy-live-link');
+    if (btnCopyLiveLink) {
+      btnCopyLiveLink.addEventListener('click', () => {
+        if (!requireAdmin('copy Live Client Link')) return;
+        const cloudUrl = normalizeCloudUrl(document.getElementById('pb-cloud-sync-url')?.value || localStorage.getItem(PB_CLOUD_URL_KEY) || '');
+        const supaKey = (document.getElementById('pb-supabase-key')?.value || localStorage.getItem(PB_SUPA_KEY_STORAGE) || '').trim();
+        if (!cloudUrl) { showToast('Pehle Supabase URL enter karke Connect Sync karein'); return; }
+        const payload = encodeURIComponent(btoa(JSON.stringify({ u: cloudUrl, k: supaKey })));
+        const base = window.location.protocol.startsWith('http')
+          ? (window.location.origin + window.location.pathname)
+          : 'https://propertybross.netlify.app/';
+        const link = `${base}#sb=${payload}`;
+        if (typeof copyTextSafe === 'function') copyTextSafe(link, 'Live Client Sync Link copied!');
+        else { navigator.clipboard?.writeText(link); showToast('Live Client Sync Link copied!'); }
       });
     }
 
@@ -4873,7 +5038,7 @@
         a.href = URL.createObjectURL(blob);
         a.download = 'property_bros_live.html';
         a.click();
-        showToast('Downloaded property_bros_live.html with all your updates!');
+        showToast('Downloaded property_bros_live.html (isey index.html naam se Netlify/GitHub par upload karein)');
       });
     }
 
