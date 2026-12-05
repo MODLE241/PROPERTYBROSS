@@ -14,52 +14,56 @@
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #08090f;
+      background-color: #0e130b;
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(190, 18, 60, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.16) 0%, transparent 40%),
-        radial-gradient(circle at 52% 88%, rgba(99, 102, 241, 0.16) 0%, transparent 48%),
-        linear-gradient(160deg, #090b12 0%, #110c16 52%, #070b10 100%);
+        radial-gradient(circle at 14% 12%, rgba(180, 214, 115, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(59, 73, 45, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(38, 48, 31, 0.38) 0%, transparent 52%),
+        linear-gradient(160deg, #0e130b 0%, #182013 55%, #0c100a 100%);
       background-attachment: fixed;
-      color: #f8fafc;
+      color: #F2F4EC;
     }
 
-    /* Spatial Glass Panels */
+    /* Spatial Glass Panels — Leafy Botanical Dark & Lime Sage */
     .card-dark,
     .panel-oxblood {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.028) 100%) !important;
-      backdrop-filter: blur(26px) saturate(165%);
-      -webkit-backdrop-filter: blur(26px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, rgba(38, 48, 31, 0.56) 0%, rgba(20, 26, 16, 0.68) 100%) !important;
+      backdrop-filter: blur(26px) saturate(155%);
+      -webkit-backdrop-filter: blur(26px) saturate(155%);
+      border: 1px solid rgba(180, 214, 115, 0.22) !important;
+      box-shadow: 0 20px 50px rgba(8, 12, 6, 0.58), inset 0 1px 0 rgba(242, 244, 236, 0.18);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .card-dark:hover {
-      border-color: rgba(255, 255, 255, 0.26) !important;
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      border-color: rgba(180, 214, 115, 0.42) !important;
+      box-shadow: 0 26px 60px rgba(8, 12, 6, 0.68), inset 0 1px 0 rgba(242, 244, 236, 0.26);
     }
 
-    /* Spatial Luminous Action Buttons */
+    /* Signature Leafy Pistachio-Lime Action Buttons (Dark text on #B4D673) */
+    .btn-crimson,
+    .btn-crimson * {
+      color: #11160E !important;
+    }
     .btn-crimson {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.88) 0%, rgba(136, 19, 55, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 8px 24px rgba(190, 18, 60, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      background: linear-gradient(135deg, #c2e285 0%, #B4D673 100%);
+      border: 1px solid rgba(242, 244, 236, 0.48);
+      box-shadow: 0 8px 24px rgba(180, 214, 115, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(12px);
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
     .btn-crimson:hover {
       transform: translateY(-1px);
-      filter: brightness(1.08);
-      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 28px rgba(180, 214, 115, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
     /* Spatial Floating Navbar */
     nav.spatial-nav {
-      background: rgba(16, 18, 28, 0.62) !important;
-      backdrop-filter: blur(30px) saturate(180%);
-      -webkit-backdrop-filter: blur(30px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: rgba(20, 26, 16, 0.76) !important;
+      backdrop-filter: blur(30px) saturate(170%);
+      -webkit-backdrop-filter: blur(30px) saturate(170%);
+      border: 1px solid rgba(180, 214, 115, 0.22) !important;
+      box-shadow: 0 18px 44px rgba(8, 12, 6, 0.60), inset 0 1px 0 rgba(242, 244, 236, 0.18);
     }
     .pb-nav-tab {
       border-radius: 9999px !important;
@@ -70,93 +74,119 @@
     /* Translucent Spatial Sections & Surfaces */
     section, #tab-homepage, #tab-brochures, #tab-wishlist, #tab-calculator, #tab-admin, #tab-assistant, #connect {
       background-color: transparent !important;
-      border-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(180, 214, 115, 0.14) !important;
     }
     .bg-\[\#141216\], .bg-\[\#19171b\], .bg-\[\#141216\]\/80 {
-      background-color: rgba(255, 255, 255, 0.045) !important;
+      background-color: rgba(22, 28, 18, 0.62) !important;
       backdrop-filter: blur(16px);
+      border-color: rgba(180, 214, 115, 0.22) !important;
     }
     .bg-\[\#2b0307\], .bg-\[\#2b0307\]\/60, .bg-\[\#2b0307\]\/70 {
-      background-color: rgba(255, 255, 255, 0.075) !important;
-      border-color: rgba(255, 255, 255, 0.15) !important;
+      background-color: rgba(45, 57, 36, 0.60) !important;
+      border-color: rgba(180, 214, 115, 0.22) !important;
+    }
+    .bg-\[\#75020f\],
+    .bg-\[\#75020f\] * {
+      color: #11160E !important;
     }
     .bg-\[\#75020f\] {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.82), rgba(159, 18, 57, 0.9)) !important;
-      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, #c2e285 0%, #B4D673 100%) !important;
+      border-color: rgba(242, 244, 236, 0.5) !important;
+      box-shadow: 0 6px 20px rgba(180, 214, 115, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Leafy Palette Accent Overrides */
+    .text-white { color: #F2F4EC !important; }
+    .text-rose-100, .text-rose-200 { color: #F2F4EC !important; }
+    .text-rose-300, .text-rose-400 { color: #B4D673 !important; }
+    .text-slate-300 { color: #B8C2A8 !important; }
+    .text-slate-400 { color: #8c987b !important; }
+    .text-amber-300, .text-amber-200 { color: #B4D673 !important; }
+    .border-\[\#51080d\], .border-\[\#75020f\] {
+      border-color: rgba(180, 214, 115, 0.22) !important;
     }
 
     /* Spatial Inputs & Selects */
     input, select, textarea {
-      background-color: rgba(12, 14, 22, 0.55) !important;
+      background-color: rgba(14, 19, 11, 0.72) !important;
       backdrop-filter: blur(12px);
-      border-color: rgba(255, 255, 255, 0.16) !important;
+      color: #F2F4EC !important;
+      border-color: rgba(180, 214, 115, 0.32) !important;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
+    input::placeholder, textarea::placeholder {
+      color: #7d896d !important;
+    }
     input:focus, select:focus, textarea:focus {
-      border-color: rgba(251, 191, 36, 0.65) !important;
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.15);
+      border-color: #B4D673 !important;
+      box-shadow: 0 0 0 3px rgba(180, 214, 115, 0.22);
       outline: none;
     }
 
+    html:not(.pb-light) .btn-crimson,
+    html:not(.pb-light) .btn-crimson *,
+    html:not(.pb-light) .bg-\[\#75020f\],
+    html:not(.pb-light) .bg-\[\#75020f\] * {
+      color: #11160E !important;
+    }
     .plot-rect { cursor: pointer; transition: opacity 0.15s ease, stroke-width 0.15s ease, filter 0.15s ease; }
-    .plot-rect:hover { opacity: 0.94; stroke: #ffffff; stroke-width: 2.2; filter: drop-shadow(0 0 6px rgba(255,255,255,0.4)); }
-    .plot-selected { stroke: #fbbf24 !important; stroke-width: 3.2 !important; filter: drop-shadow(0 0 8px rgba(251,191,36,0.65)); }
+    .plot-rect:hover { opacity: 0.94; stroke: #B4D673; stroke-width: 2.2; filter: drop-shadow(0 0 6px rgba(180,214,115,0.45)); }
+    .plot-selected { stroke: #B4D673 !important; stroke-width: 3.2 !important; filter: drop-shadow(0 0 8px rgba(180,214,115,0.75)); }
     .plot-dimmed { opacity: 0.18; }
     #map-viewport { touch-action: none; user-select: none; cursor: grab; }
     #map-viewport:active { cursor: grabbing; }
 
-    /* Spatial Light Mode (Frosted Daylight Glass) */
+    /* Spatial Light Mode (Soft Sage Linen #E4E8D8 Frosted Glass) */
     html.pb-light body {
-      background-color: #eef2f7 !important;
+      background-color: #E4E8D8 !important;
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(244, 63, 94, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 86% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.12) 0%, transparent 50%),
-        linear-gradient(160deg, #f8fafc 0%, #eef2f7 100%) !important;
-      color: #0f172a !important;
+        radial-gradient(circle at 12% 14%, rgba(180, 214, 115, 0.30) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(59, 73, 45, 0.14) 0%, transparent 44%),
+        linear-gradient(160deg, #edf1e3 0%, #dce2cf 100%) !important;
+      color: #11160E !important;
     }
     html.pb-light nav.spatial-nav {
-      background: rgba(255, 255, 255, 0.72) !important;
-      border: 1px solid rgba(15, 23, 42, 0.1) !important;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+      background: rgba(247, 249, 242, 0.80) !important;
+      border: 1px solid rgba(59, 73, 45, 0.18) !important;
+      box-shadow: 0 18px 40px rgba(17, 22, 14, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
     }
     html.pb-light .card-dark,
     html.pb-light .panel-oxblood {
       background: rgba(255, 255, 255, 0.72) !important;
-      border: 1px solid rgba(15, 23, 42, 0.1) !important;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      border: 1px solid rgba(59, 73, 45, 0.16) !important;
+      box-shadow: 0 16px 36px rgba(17, 22, 14, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
     }
     html.pb-light .bg-\[\#141216\],
     html.pb-light .bg-\[\#19171b\],
     html.pb-light .bg-\[\#2b0307\] {
-      background-color: rgba(255, 255, 255, 0.65) !important;
-      border-color: rgba(15, 23, 42, 0.12) !important;
+      background-color: rgba(228, 232, 216, 0.65) !important;
+      border-color: rgba(59, 73, 45, 0.22) !important;
     }
-    html.pb-light .text-white { color: #0f172a !important; }
+    html.pb-light .text-white { color: #11160E !important; }
     html.pb-light .text-slate-100,
-    html.pb-light .text-slate-200 { color: #1e293b !important; }
-    html.pb-light .text-slate-300 { color: #475569 !important; }
-    html.pb-light .text-slate-400 { color: #64748b !important; }
+    html.pb-light .text-slate-200 { color: #1D2418 !important; }
+    html.pb-light .text-slate-300 { color: #3B492D !important; }
+    html.pb-light .text-slate-400 { color: #5b6b47 !important; }
     html.pb-light .text-rose-100,
-    html.pb-light .text-rose-200 { color: #881337 !important; }
+    html.pb-light .text-rose-200 { color: #1D2418 !important; }
     html.pb-light .text-rose-300,
-    html.pb-light .text-rose-400 { color: #9f1239 !important; }
+    html.pb-light .text-rose-400 { color: #3B492D !important; }
     html.pb-light .text-amber-300,
-    html.pb-light .text-amber-200 { color: #b45309 !important; }
+    html.pb-light .text-amber-200 { color: #3B492D !important; }
     html.pb-light .text-emerald-200,
-    html.pb-light .text-emerald-300 { color: #047857 !important; }
+    html.pb-light .text-emerald-300 { color: #15803d !important; }
     html.pb-light input,
     html.pb-light select,
     html.pb-light textarea {
-      background-color: rgba(255, 255, 255, 0.85) !important;
-      color: #0f172a !important;
-      border-color: rgba(15, 23, 42, 0.16) !important;
+      background-color: rgba(255, 255, 255, 0.88) !important;
+      color: #11160E !important;
+      border-color: rgba(59, 73, 45, 0.28) !important;
     }
     html.pb-light .btn-crimson,
     html.pb-light .btn-crimson *,
     html.pb-light .bg-\[\#75020f\],
     html.pb-light .bg-\[\#75020f\] * {
-      color: #ffffff !important;
+      color: #11160E !important;
     }
   </style>
 </head>
@@ -226,7 +256,7 @@
         <button type="button" onclick="switchMainTab('wishlist'); document.getElementById('mobile-nav-drawer').classList.add('hidden')" class="px-3 py-2.5 rounded-lg bg-[#2b0307] hover:bg-[#51080d] text-white flex items-center gap-2 border border-[#51080d]">
           <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-400"></i> Wishlist
         </button>
-        <button type="button" onclick="switchMainTab('admin'); document.getElementById('mobile-nav-drawer').classList.add('hidden')" class="px-3 py-2.5 rounded-lg bg-[#2b0307] hover:bg-[#51080d] text-white flex items-center gap-2 border border-[#51080d]">
+        <button id="mobile-tab-btn-admin" type="button" onclick="switchMainTab('admin'); document.getElementById('mobile-nav-drawer').classList.add('hidden')" class="px-3 py-2.5 rounded-lg bg-[#2b0307] hover:bg-[#51080d] text-white flex items-center gap-2 border border-[#51080d]">
           <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-emerald-300"></i> Admin Leads
         </button>
         <button type="button" onclick="switchMainTab('assistant'); document.getElementById('mobile-nav-drawer').classList.add('hidden')" class="px-3 py-2.5 rounded-lg bg-[#2b0307] hover:bg-[#51080d] text-amber-200 flex items-center gap-2 border border-[#75020f]">
@@ -417,6 +447,7 @@
       <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
         <div class="flex items-center gap-2 flex-wrap">
           <span id="active-brochure-badge" class="px-2.5 py-1 rounded-full bg-emerald-950 border border-emerald-600/60 text-emerald-300 font-bold">RERA Approved Brochure</span>
+          <span id="pb-role-indicator" class="px-2.5 py-1 rounded-full bg-[#19171b] border border-[#51080d] text-amber-200 text-xs font-bold">Client View (Read-Only)</span>
           <span id="active-brochure-subtitle" class="text-slate-200 font-semibold">Raj Residency — Interactive Masterplan, Plot Pricing &amp; Live Construction Updates</span>
         </div>
         <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
@@ -551,7 +582,7 @@
                 <option value="Sold">Sold</option>
               </select>
             </div>
-            <div class="p-3 rounded-xl bg-[#2b0307]/80 border border-[#75020f] space-y-2">
+            <div id="raj-rate-editor-box" class="p-3 rounded-xl bg-[#2b0307]/80 border border-[#75020f] space-y-2">
               <div class="flex items-center justify-between">
                 <label class="text-sm font-bold text-amber-300">One-Time Rate (&#8377; / Sq.Ft.)</label>
                 <span id="active-rate-badge" class="text-sm font-bold text-rose-200">Not set</span>
@@ -561,6 +592,10 @@
                 <button id="btn-apply-web-rate" type="button" class="px-3.5 py-2 rounded-lg btn-crimson text-sm font-bold text-white shrink-0">Apply All</button>
               </div>
               <p class="text-sm text-slate-300">Ek baar rate daalein — sabhi 184 plots ka price size ke hisab se calculate ho jayega.</p>
+            </div>
+            <div id="raj-rate-readonly-banner" class="hidden p-3 rounded-xl bg-[#2b0307]/60 border border-[#75020f] flex items-center justify-between text-sm">
+              <span class="font-bold text-amber-300">Active Rate (&#8377; / Sq.Ft.)</span>
+              <span id="active-rate-readonly-val" class="font-black text-white">Not set</span>
             </div>
           </div>
 
@@ -1075,7 +1110,11 @@
           </h2>
           <p class="text-sm text-slate-300 mt-0.5">Har client jo site visit book karta hai uska Naam, Phone Number, Plot # aur Date yahan save hota hai.</p>
         </div>
-        <div class="flex items-center gap-2 text-sm">
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#19171b] border border-[#51080d]">
+            <input id="admin-new-passcode" type="password" minlength="4" placeholder="New Passcode" class="w-28 bg-transparent text-white text-xs focus:outline-none placeholder-slate-400">
+            <button id="btn-update-admin-passcode" type="button" class="px-2 py-1 rounded bg-[#2b0307] hover:bg-[#51080d] text-amber-300 text-xs font-bold">Update Key</button>
+          </div>
           <button id="btn-export-leads-csv" type="button" class="px-3.5 py-2 rounded-lg btn-crimson text-white font-bold flex items-center gap-1.5">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Leads CSV
           </button>
@@ -1224,14 +1263,21 @@
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
       <div class="space-y-1 pr-8">
-        <span class="text-sm font-bold uppercase tracking-wider text-rose-400">Property Bros • Raj Residency</span>
-        <h3 id="login-modal-title" class="text-xl font-black text-white">Visitor Login</h3>
-        <p class="text-sm text-slate-300">Site visit apply karne se pehle apna Naam aur Phone No se login karein. Ek baar login karne par aapki details har booking me auto-fill rahengi.</p>
+        <span class="text-sm font-bold uppercase tracking-wider text-rose-400">Property Bros • Role Access</span>
+        <h3 id="login-modal-title" class="text-xl font-black text-white">Account Login</h3>
+        <p id="login-modal-desc" class="text-sm text-slate-300">Clients sirf plot details aur pricing dekh sakte hain aur site visit book kar sakte hain. Editing ke liye Admin login karein.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#141216] border border-[#51080d] text-sm font-bold">
+        <button type="button" data-login-role="client" class="login-role-tab py-2 rounded-lg bg-[#75020f] text-white transition">Client (View Only)</button>
+        <button type="button" data-login-role="admin" class="login-role-tab py-2 rounded-lg text-slate-300 hover:text-white transition">Admin (Full Edit)</button>
       </div>
       <div id="login-existing-box" class="hidden p-3 rounded-xl bg-[#2b0307] border border-[#75020f] text-sm flex items-center justify-between gap-2">
         <div>
-          <div class="text-slate-300">Currently logged in as:</div>
-          <div id="login-existing-text" class="font-bold text-amber-300"></div>
+          <div class="text-slate-300 flex items-center gap-2">
+            <span>Currently logged in:</span>
+            <span id="login-existing-role" class="px-2 py-0.5 rounded-full text-xs font-black bg-[#75020f] text-white">CLIENT</span>
+          </div>
+          <div id="login-existing-text" class="font-bold text-amber-300 mt-0.5"></div>
         </div>
         <button id="btn-visitor-logout" type="button" class="px-3 py-1.5 rounded-lg bg-[#19171b] hover:bg-[#51080d] border border-[#75020f] text-rose-200 font-bold">Logout</button>
       </div>
@@ -1244,8 +1290,13 @@
           <label for="login-phone" class="block text-slate-300 font-semibold mb-1">Phone Number (10 digits) *</label>
           <input id="login-phone" type="tel" required minlength="10" pattern="[0-9+\s-]{10,15}" title="Enter valid 10-digit phone number" placeholder="e.g. 9876543210" class="w-full px-3 py-2.5 rounded-lg bg-[#141216] border border-[#51080d] text-white placeholder-slate-400 focus:outline-none focus:border-rose-400">
         </div>
+        <div id="login-admin-pass-wrap" class="hidden space-y-1">
+          <label for="login-admin-passcode" class="block text-amber-300 font-semibold">Admin Passcode *</label>
+          <input id="login-admin-passcode" type="password" placeholder="Enter Admin Passcode (Default: PB2026)" class="w-full px-3 py-2.5 rounded-lg bg-[#141216] border border-[#75020f] text-white placeholder-slate-400 focus:outline-none focus:border-amber-300">
+          <p class="text-xs text-slate-400">Admin mode se aap plot size, rate, status aur brochures edit kar sakte hain.</p>
+        </div>
         <button type="submit" class="w-full py-3 rounded-xl btn-crimson text-white font-bold text-sm flex items-center justify-center gap-2">
-          <i data-lucide="log-in" class="w-4 h-4"></i> Login &amp; Continue
+          <i data-lucide="log-in" class="w-4 h-4"></i> <span id="login-submit-label">Login as Client</span>
         </button>
       </form>
     </div>
@@ -1390,12 +1441,13 @@
           <div class="col-span-2"><div class="text-sm text-rose-200/70">Facing / Position</div><div class="font-bold text-slate-200">${p.facing}</div></div>
           <div><div class="text-sm text-rose-200/70">Rate / Sq.Ft.</div><div class="font-bold text-amber-300">${rate > 0 ? '₹' + rate.toLocaleString('en-IN') + '/sq.ft.' : 'Enter rate above'}</div></div>
           <div><div class="text-sm text-rose-200/70">Total Price</div><div class="text-sm font-black text-emerald-300">${est > 0 ? formatINR(est) : '—'}</div></div>
+          ${(typeof isAdmin === 'function' && isAdmin()) ? `
           <div class="col-span-2 pt-2 mt-1 border-t border-[#51080d]/60 flex items-center gap-2">
             <input id="inline-edit-sqft" type="number" min="100" value="${p.sqft}" placeholder="Sq.Ft." class="w-28 px-2.5 py-1.5 rounded-lg bg-[#141216] border border-[#51080d] text-xs text-white font-bold">
             <button type="button" onclick="saveSinglePlotSize('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#2b0307] hover:bg-[#51080d] border border-[#75020f] text-amber-300 text-xs font-bold">Update Size</button>
-          </div>
+          </div>` : ''}
         </div>`;
-      document.getElementById('web-status-controls').classList.remove('hidden');
+      document.getElementById('web-status-controls').classList.toggle('hidden', !(typeof isAdmin === 'function' && isAdmin()));
       document.querySelectorAll('.web-status-btn').forEach(b => {
         const bst = b.getAttribute('data-web-status');
         b.classList.remove('ring-2', 'ring-white', 'bg-emerald-600', 'bg-amber-600', 'bg-rose-600', 'text-white');
@@ -1511,36 +1563,171 @@
     });
 
     document.getElementById('btn-clear-leads').addEventListener('click', () => {
+      if (!requireAdmin('Clear Leads')) return;
       leadsState = []; saveLeads(); renderLeads(); showToast('Cleared all site visit leads');
     });
 
-    // --- Visitor Login & Auto-Prefill ---
+    const updPassBtn = document.getElementById('btn-update-admin-passcode');
+    if (updPassBtn) {
+      updPassBtn.addEventListener('click', () => {
+        if (!requireAdmin('Update Admin Passcode')) return;
+        const inp = document.getElementById('admin-new-passcode');
+        const val = (inp?.value || '').trim();
+        if (val.length < 4) { showToast('Passcode kam se kam 4 characters ka hona chahiye'); return; }
+        localStorage.setItem(ADMIN_PASSCODE_KEY, val);
+        inp.value = '';
+        showToast('Admin passcode updated!');
+      });
+    }
+
+    // --- Role-Based Auth (Client Read-Only vs Admin Full Edit) ---
     const VISITOR_AUTH_KEY = 'pb_raj_visitor_auth';
+    const ADMIN_PASSCODE_KEY = 'pb_admin_passcode_v1';
     let pendingVisitAction = null;
+    let selectedLoginRole = 'client';
+
+    function getAdminPasscode() {
+      try {
+        return localStorage.getItem(ADMIN_PASSCODE_KEY) || 'PB2026';
+      } catch (e) { return 'PB2026'; }
+    }
 
     function getVisitorAuth() {
       try {
         const raw = localStorage.getItem(VISITOR_AUTH_KEY);
         if (!raw) return null;
         const obj = JSON.parse(raw);
-        if (obj && obj.name && obj.phone) return obj;
+        if (obj && obj.name && obj.phone) {
+          obj.role = obj.role === 'admin' ? 'admin' : 'client';
+          return obj;
+        }
       } catch (e) {}
       return null;
     }
 
-    function setVisitorAuth(name, phone) {
+    function getUserRole() {
+      const auth = getVisitorAuth();
+      return (auth && auth.role === 'admin') ? 'admin' : 'client';
+    }
+
+    function isAdmin() {
+      return getUserRole() === 'admin';
+    }
+    window.isAdmin = isAdmin;
+
+    function requireAdmin(actionLabel = 'modify data') {
+      if (isAdmin()) return true;
+      showToast(`Admin login required to ${actionLabel}`);
+      openLoginModal(null, '', '', 'admin');
+      return false;
+    }
+    window.requireAdmin = requireAdmin;
+
+    function setVisitorAuth(name, phone, role = 'client') {
       localStorage.setItem(VISITOR_AUTH_KEY, JSON.stringify({
         name: name.trim(),
         phone: phone.trim(),
+        role: role === 'admin' ? 'admin' : 'client',
         loggedInAt: new Date().toISOString()
       }));
       syncAuthToForms();
+      applyRolePermissions();
     }
 
     function clearVisitorAuth() {
       localStorage.removeItem(VISITOR_AUTH_KEY);
       syncAuthToForms();
+      applyRolePermissions();
     }
+
+    function setLoginRoleTab(role) {
+      selectedLoginRole = role === 'admin' ? 'admin' : 'client';
+      document.querySelectorAll('.login-role-tab').forEach(btn => {
+        const isSel = btn.getAttribute('data-login-role') === selectedLoginRole;
+        btn.classList.toggle('bg-[#75020f]', isSel);
+        btn.classList.toggle('text-white', isSel);
+        btn.classList.toggle('text-slate-300', !isSel);
+      });
+      const passWrap = document.getElementById('login-admin-pass-wrap');
+      const passInp = document.getElementById('login-admin-passcode');
+      const submitLbl = document.getElementById('login-submit-label');
+      if (passWrap) passWrap.classList.toggle('hidden', selectedLoginRole !== 'admin');
+      if (passInp) passInp.required = (selectedLoginRole === 'admin');
+      if (submitLbl) submitLbl.textContent = selectedLoginRole === 'admin' ? 'Login as Admin' : 'Login as Client';
+    }
+
+    document.querySelectorAll('.login-role-tab').forEach(btn => {
+      btn.addEventListener('click', () => setLoginRoleTab(btn.getAttribute('data-login-role')));
+    });
+
+    function applyRolePermissions() {
+      const admin = isAdmin();
+
+      // Nav & Mobile Leads Tab
+      const tabAdminBtn = document.getElementById('tab-btn-admin');
+      const mobAdminBtn = document.getElementById('mobile-tab-btn-admin');
+      if (tabAdminBtn) tabAdminBtn.classList.toggle('hidden', !admin);
+      if (mobAdminBtn) mobAdminBtn.classList.toggle('hidden', !admin);
+      if (!admin && typeof activeMainTab !== 'undefined' && activeMainTab === 'admin' && typeof switchMainTab === 'function') {
+        switchMainTab('homepage');
+      }
+
+      // Role indicator pill in Brochures header
+      const roleInd = document.getElementById('pb-role-indicator');
+      if (roleInd) {
+        roleInd.textContent = admin ? 'Admin Edit Mode' : 'Client View (Read-Only)';
+      }
+
+      // Homepage Add Property
+      const btnAddProp = document.getElementById('btn-toggle-add-prop');
+      const addPropPanel = document.getElementById('add-property-panel');
+      if (btnAddProp) btnAddProp.classList.toggle('hidden', !admin);
+      if (!admin && addPropPanel) addPropPanel.classList.add('hidden');
+
+      // Brochure Upload / Edit / Delete
+      const btnUploadBrochure = document.getElementById('btn-open-brochure-upload');
+      if (btnUploadBrochure) btnUploadBrochure.classList.toggle('hidden', !admin);
+      const isCustom = (typeof activeBrochureId !== 'undefined' && activeBrochureId !== 'raj-residency');
+      const btnEditBro = document.getElementById('btn-edit-custom-brochure');
+      const btnDelBro = document.getElementById('btn-delete-custom-brochure');
+      if (btnEditBro) btnEditBro.classList.toggle('hidden', !(admin && isCustom));
+      if (btnDelBro) btnDelBro.classList.toggle('hidden', !(admin && isCustom));
+
+      // Raj Residency Rate Editor vs Read-Only Banner
+      const rateBox = document.getElementById('raj-rate-editor-box');
+      const rateRO = document.getElementById('raj-rate-readonly-banner');
+      const rateROVal = document.getElementById('active-rate-readonly-val');
+      const rateBadge = document.getElementById('active-rate-badge');
+      if (rateBox) rateBox.classList.toggle('hidden', !admin);
+      if (rateRO) rateRO.classList.toggle('hidden', admin);
+      if (rateROVal && rateBadge) rateROVal.textContent = rateBadge.textContent;
+
+      // Raj Residency Legend Editor & Status Controls
+      const btnLegend = document.getElementById('btn-open-legend-editor');
+      if (btnLegend) btnLegend.classList.toggle('hidden', !admin);
+      const svgLegend = document.getElementById('svg-legend-group');
+      if (svgLegend) {
+        svgLegend.classList.toggle('cursor-pointer', admin);
+        svgLegend.classList.toggle('cursor-default', !admin);
+      }
+      const webStatusCtrl = document.getElementById('web-status-controls');
+      if (webStatusCtrl && !admin) webStatusCtrl.classList.add('hidden');
+
+      // Construction Updates Upload Toggle
+      const btnCuToggle = document.getElementById('btn-toggle-upload');
+      const cuForm = document.getElementById('construction-upload-form');
+      if (btnCuToggle) btnCuToggle.classList.toggle('hidden', !admin);
+      if (!admin && cuForm) cuForm.classList.add('hidden');
+
+      if (!admin && typeof cPinMode !== 'undefined') cPinMode = false;
+
+      // Refresh views so inline edit controls & delete buttons sync immediately
+      if (typeof renderMap === 'function') renderMap();
+      if (typeof renderCuGallery === 'function') renderCuGallery();
+      if (typeof renderPropertiesGrid === 'function') renderPropertiesGrid();
+      if (typeof renderActiveBrochure === 'function' && isCustom) renderActiveBrochure();
+    }
+    window.applyRolePermissions = applyRolePermissions;
 
     function syncAuthToForms() {
       const auth = getVisitorAuth();
@@ -1555,7 +1742,8 @@
 
       if (auth) {
         const firstName = auth.name.split(/\s+/)[0];
-        if (navLabel) navLabel.textContent = firstName;
+        const rolePrefix = auth.role === 'admin' ? 'Admin • ' : 'Client • ';
+        if (navLabel) navLabel.textContent = rolePrefix + firstName;
         if (navBtn) {
           navBtn.classList.add('border-emerald-600/70', 'text-emerald-200');
           navBtn.classList.remove('text-amber-200');
@@ -1585,17 +1773,23 @@
       }
     }
 
-    function openLoginModal(action = null, prefillName = '', prefillPhone = '') {
+    function openLoginModal(action = null, prefillName = '', prefillPhone = '', forceRole = null) {
       pendingVisitAction = action;
       const modal = document.getElementById('visitor-login-modal');
       const auth = getVisitorAuth();
       const existingBox = document.getElementById('login-existing-box');
       const existingText = document.getElementById('login-existing-text');
+      const existingRole = document.getElementById('login-existing-role');
       const nameInput = document.getElementById('login-name');
       const phoneInput = document.getElementById('login-phone');
+      const passInput = document.getElementById('login-admin-passcode');
+
+      if (passInput) passInput.value = '';
+      setLoginRoleTab(forceRole || (auth ? auth.role : 'client'));
 
       if (auth) {
         existingBox.classList.remove('hidden');
+        if (existingRole) existingRole.textContent = auth.role === 'admin' ? 'ADMIN' : 'CLIENT';
         existingText.textContent = `${auth.name} (${auth.phone})`;
         nameInput.value = prefillName || auth.name;
         phoneInput.value = prefillPhone || auth.phone;
@@ -1692,9 +1886,16 @@
         showToast('Please enter your Name and valid 10-digit Phone Number');
         return;
       }
-      setVisitorAuth(name, phone);
+      if (selectedLoginRole === 'admin') {
+        const enteredPass = (document.getElementById('login-admin-passcode')?.value || '').trim();
+        if (enteredPass !== getAdminPasscode()) {
+          showToast('Invalid Admin Passcode! (Default: PB2026)');
+          return;
+        }
+      }
+      setVisitorAuth(name, phone, selectedLoginRole);
       closeLoginModal();
-      showToast(`Logged in as ${name}!`);
+      showToast(selectedLoginRole === 'admin' ? `Admin mode unlocked (${name})!` : `Logged in as Client (${name})!`);
       const act = pendingVisitAction;
       pendingVisitAction = null;
       if (act && act.type === 'scroll_enquire') {
@@ -1784,6 +1985,7 @@
 
     document.querySelectorAll('.web-status-btn').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (!requireAdmin('change plot status')) return;
         const p = PLOTS.find(x => x.id === selectedId);
         if (!p) return;
         p.status = btn.getAttribute('data-web-status');
@@ -1951,15 +2153,16 @@
               <h3 class="text-sm font-black text-white mt-2">${item.title}</h3>
               ${item.note ? `<p class="text-sm text-slate-300 mt-1">${item.note}</p>` : ''}
             </div>
-            <div class="pt-2 border-t border-[#51080d]/50 flex justify-end">
+            ${isAdmin() ? `<div class="pt-2 border-t border-[#51080d]/50 flex justify-end">
               <button type="button" data-del-cu="${item.id}" class="text-sm font-bold text-rose-300 hover:text-rose-200">Remove</button>
-            </div>
+            </div>` : ''}
           </div>
         </div>`;
       }).join('');
 
       grid.querySelectorAll('[data-del-cu]').forEach(btn => {
         btn.addEventListener('click', async () => {
+          if (!requireAdmin('remove construction updates')) return;
           const cid = btn.getAttribute('data-del-cu');
           cuItems = cuItems.filter(x => x.id !== cid);
           await deleteCuItem(cid);
@@ -1970,11 +2173,13 @@
     }
 
     document.getElementById('btn-toggle-upload').addEventListener('click', () => {
+      if (!requireAdmin('upload construction updates')) return;
       document.getElementById('construction-upload-form').classList.toggle('hidden');
     });
 
     document.getElementById('construction-upload-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!requireAdmin('upload construction updates')) return;
       const files = Array.from(document.getElementById('cu-files').files || []);
       if (!files.length) { showToast('Please select at least 1 photo or video'); return; }
       const cat = document.getElementById('cu-cat').value;
@@ -2012,10 +2217,14 @@
     });
 
     function applyWebRate() {
+      if (!requireAdmin('update plot rate')) return;
       const rt = Number(document.getElementById('buyer-rate-input').value) || 0;
       if (rt <= 0) { showToast('Enter a valid ₹/sq.ft. rate'); return; }
       try { localStorage.setItem('pb_web_rate_v1', String(rt)); } catch (e) {}
-      document.getElementById('active-rate-badge').textContent = '₹' + rt.toLocaleString('en-IN') + '/sq.ft.';
+      const rateText = '₹' + rt.toLocaleString('en-IN') + '/sq.ft.';
+      document.getElementById('active-rate-badge').textContent = rateText;
+      const ro = document.getElementById('active-rate-readonly-val');
+      if (ro) ro.textContent = rateText;
       renderMap();
       showToast(`Applied ₹${rt}/sq.ft. to all ${PLOTS.length} plots!`);
     }
@@ -2041,6 +2250,10 @@
     // =========================================================
     let activeMainTab = 'homepage';
     function switchMainTab(tabName) {
+      if (tabName === 'admin' && typeof isAdmin === 'function' && !isAdmin()) {
+        requireAdmin('view Admin Leads');
+        return;
+      }
       activeMainTab = tabName;
       document.querySelectorAll('.pb-tab-panel').forEach(p => p.classList.add('hidden'));
       const target = document.getElementById('tab-' + tabName);
@@ -2203,6 +2416,7 @@
     syncPropFormFields();
 
     document.getElementById('btn-toggle-add-prop').addEventListener('click', () => {
+      if (!requireAdmin('add properties')) return;
       document.getElementById('add-property-panel').classList.toggle('hidden');
     });
     document.getElementById('btn-close-add-prop').addEventListener('click', () => {
@@ -2338,8 +2552,8 @@
         grid.innerHTML = `
           <div class="md:col-span-2 lg:col-span-3 card-dark rounded-2xl p-8 text-center space-y-3 border border-[#51080d]">
             <div class="text-base font-black text-white">Abhi koi property list nahi hai${activePropCat !== 'ALL' ? ' (' + activePropCat + ')' : ''}</div>
-            <p class="text-sm text-slate-300 max-w-md mx-auto">Upar diye gaye <strong>+ Add New Property</strong> button se House, Plots, Flats, Agriculture Land, Commercial Land ya Farm House photos/videos ke saath list karein.</p>
-            <button type="button" onclick="document.getElementById('add-property-panel').classList.remove('hidden')" class="px-5 py-2.5 rounded-xl btn-crimson text-white text-sm font-bold">+ Add New Property</button>
+            <p class="text-sm text-slate-300 max-w-md mx-auto">${isAdmin() ? 'Upar diye gaye <strong>+ Add New Property</strong> button se House, Plots, Flats, Agriculture Land, Commercial Land ya Farm House photos/videos ke saath list karein.' : 'Abhi koi property listed nahi hai. Client view me aap available plots aur brochures explore kar sakte hain.'}</p>
+            ${isAdmin() ? `<button type="button" onclick="document.getElementById('add-property-panel').classList.remove('hidden')" class="px-5 py-2.5 rounded-xl btn-crimson text-white text-sm font-bold">+ Add New Property</button>` : ''}
           </div>
         `;
       } else {
@@ -2391,9 +2605,9 @@
           <div class="p-2.5 rounded-xl bg-[#141216] border border-[#51080d]"><div class="text-slate-400">Facing / Road</div><div class="font-bold text-white">${p.facing || '-'}</div></div>
         </div>
         ${p.desc ? `<p class="text-sm text-slate-300 leading-relaxed">${p.desc}</p>` : ''}
-        <div class="flex justify-end pt-2 border-t border-[#51080d]">
+        ${isAdmin() ? `<div class="flex justify-end pt-2 border-t border-[#51080d]">
           <button type="button" onclick="removeBrokerProp('${p.id}')" class="text-sm text-rose-400 hover:underline font-semibold">Delete Listing (Admin)</button>
-        </div>
+        </div>` : ''}
       `;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2401,6 +2615,7 @@
     window.openPropertyDetail = openPropertyDetail;
 
     async function removeBrokerProp(id) {
+      if (!requireAdmin('delete property listings')) return;
       await deleteBrokerListing(id);
       brokerListings = brokerListings.filter(x => x.id !== id);
       wishlistItems = wishlistItems.filter(x => !(x.kind === 'listing' && x.id === id));
@@ -2891,8 +3106,8 @@
         customSec.classList.remove('hidden');
         badge.textContent = proj.badge || 'RERA Approved Brochure';
         sub.textContent = `${proj.name}${proj.location ? ' (' + proj.location + ')' : ''} — Interactive Masterplan, Plot Pricing & Live Construction Updates`;
-        btnEdit.classList.remove('hidden');
-        btnDel.classList.remove('hidden');
+        btnEdit.classList.toggle('hidden', !(typeof isAdmin === 'function' && isAdmin()));
+        btnDel.classList.toggle('hidden', !(typeof isAdmin === 'function' && isAdmin()));
         customPlotSelectedIdx = 0;
         cMapScale = 1; cMapPanX = 0; cMapPanY = 0;
         renderCustomBrochureView(proj);
@@ -3045,9 +3260,9 @@
                 <h2 class="text-2xl sm:text-3xl font-black text-white">Interactive Plot Explorer</h2>
                 <p class="text-sm sm:text-sm text-slate-300 mt-1">Click any plot pin on the layout map (or tap below) to check exact dimensions, road width, and estimate total cost.</p>
               </div>
-              <button id="c-pin-mode-btn" type="button" class="px-3 py-2 rounded-xl text-sm font-bold border transition ${cPinMode ? 'bg-amber-500 text-slate-950 border-amber-300 shadow-lg' : 'bg-[#2b0307] text-amber-200 border-[#75020f] hover:bg-[#51080d]'}">
+              ${(typeof isAdmin === 'function' && isAdmin()) ? `<button id="c-pin-mode-btn" type="button" class="px-3 py-2 rounded-xl text-sm font-bold border transition ${cPinMode ? 'bg-amber-500 text-slate-950 border-amber-300 shadow-lg' : 'bg-[#2b0307] text-amber-200 border-[#75020f] hover:bg-[#51080d]'}">
                 ${cPinMode ? '📍 Pin Mode ON: Click on Map to Place Selected Plot' : '📍 Adjust Plot Pins on Map'}
-              </button>
+              </button>` : ''}
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -3070,17 +3285,19 @@
                       <option value="Sold" ${cStatus === 'Sold' ? 'selected' : ''}>Sold</option>
                     </select>
                   </div>
-                  <!-- One-Time Rate Box (Same as Raj Residency) -->
+                  <!-- One-Time Rate Box (Admin Edit / Client Read-Only) -->
                   <div class="p-3 rounded-xl bg-[#2b0307]/60 border border-[#75020f] space-y-2">
                     <div class="flex items-center justify-between">
-                      <span class="font-bold text-amber-300">One-Time Rate (₹ / Sq.ft.)</span>
-                      <span class="text-sm text-slate-300">${rate > 0 ? '₹' + rate.toLocaleString('en-IN') + '/sq.ft.' : 'Rate not set'}</span>
+                      <span class="font-bold text-amber-300">${(typeof isAdmin === 'function' && isAdmin()) ? 'One-Time Rate (₹ / Sq.ft.)' : 'Active Rate (₹ / Sq.ft.)'}</span>
+                      <span class="text-sm font-bold text-slate-200">${rate > 0 ? '₹' + rate.toLocaleString('en-IN') + '/sq.ft.' : 'Rate not set'}</span>
                     </div>
+                    ${(typeof isAdmin === 'function' && isAdmin()) ? `
                     <div class="flex gap-2">
                       <input id="custom-rate-input" type="number" min="0" value="${rate}" placeholder="e.g. 1200" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#141216] border border-[#51080d] text-white font-bold">
                       <button id="c-apply-rate-btn" type="button" class="px-3 py-1.5 rounded-lg btn-crimson text-white font-bold">Apply All</button>
                     </div>
                     <p class="text-sm text-slate-300">Ek baar rate daalein — sabhi plots par total price turant calculate ho jayega.</p>
+                    ` : ''}
                   </div>
                 </div>
 
@@ -3113,6 +3330,7 @@
                         <div class="font-bold text-white">${selPlot.road || proj.kpi4Val || '12.0 m'}</div>
                       </div>
                     </div>
+                    ${(typeof isAdmin === 'function' && isAdmin()) ? `
                     <div class="flex items-center gap-2 pt-1">
                       <input id="c-inline-edit-sqft" type="number" min="100" value="${selPlot.sqft}" placeholder="Sq.Ft." class="w-28 px-2.5 py-1.5 rounded-lg bg-[#141216] border border-[#51080d] text-xs text-white font-bold">
                       <button type="button" onclick="updateCustomPlotSize(${customPlotSelectedIdx})" class="px-3 py-1.5 rounded-lg bg-[#2b0307] hover:bg-[#51080d] border border-[#75020f] text-amber-300 text-xs font-bold">Update Plot Size</button>
@@ -3121,7 +3339,7 @@
                       <button type="button" onclick="setCustomPlotStatus('Available')" class="flex-1 py-2 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/50 text-emerald-200 font-bold">Available</button>
                       <button type="button" onclick="setCustomPlotStatus('Pending')" class="flex-1 py-2 rounded-lg bg-amber-950 hover:bg-amber-900 border border-amber-700/50 text-amber-200 font-bold">Pending</button>
                       <button type="button" onclick="setCustomPlotStatus('Sold')" class="flex-1 py-2 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-700/50 text-rose-200 font-bold">Sold</button>
-                    </div>
+                    </div>` : ''}
                     <div class="grid grid-cols-2 gap-2 pt-1">
                       <button type="button" onclick="shareCustomPlot(${customPlotSelectedIdx})" class="py-2.5 rounded-xl bg-[#2b0307] hover:bg-[#51080d] border border-[#75020f] text-rose-100 font-bold">Share Plot Link</button>
                       <a href="#enquire" class="py-2.5 rounded-xl btn-crimson text-white font-bold text-center">Book Site Visit</a>
@@ -3352,6 +3570,7 @@
       const applyRateBtn = document.getElementById('c-apply-rate-btn');
       const rateInp = document.getElementById('custom-rate-input');
       const doApplyRate = async () => {
+        if (!requireAdmin('update brochure rate')) return;
         proj.rate = Number(rateInp.value) || 0;
         await saveCustomBrochure(proj);
         renderCustomBrochureView(proj);
@@ -3382,6 +3601,7 @@
     };
 
     window.setCustomPlotStatus = async function(status) {
+      if (!requireAdmin('change plot status')) return;
       const proj = customBrochures.find(p => p.id === activeBrochureId);
       if (!proj || !proj.plots || !proj.plots[customPlotSelectedIdx]) return;
       proj.plots[customPlotSelectedIdx].status = status;
@@ -3396,6 +3616,7 @@
     const bmForm = document.getElementById('brochure-upload-form');
 
     document.getElementById('btn-open-brochure-upload').addEventListener('click', () => {
+      if (!requireAdmin('upload a brochure')) return;
       bmForm.reset();
       document.getElementById('bm-edit-id').value = '';
       document.getElementById('bm-modal-title').textContent = 'Upload New Project Brochure';
@@ -3405,6 +3626,7 @@
     document.getElementById('bm-cancel-btn').addEventListener('click', () => bmModal.classList.add('hidden'));
 
     document.getElementById('btn-edit-custom-brochure').addEventListener('click', () => {
+      if (!requireAdmin('edit this brochure')) return;
       const proj = customBrochures.find(p => p.id === activeBrochureId);
       if (!proj) return;
       document.getElementById('bm-edit-id').value = proj.id;
@@ -3427,6 +3649,7 @@
     });
 
     document.getElementById('btn-delete-custom-brochure').addEventListener('click', async () => {
+      if (!requireAdmin('delete this brochure')) return;
       if (activeBrochureId === 'raj-residency') return;
       const proj = customBrochures.find(p => p.id === activeBrochureId);
       if (!proj) return;
@@ -3438,6 +3661,7 @@
 
     bmForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!requireAdmin('save brochure')) return;
       const editId = document.getElementById('bm-edit-id').value;
       const existing = editId ? customBrochures.find(p => p.id === editId) : null;
 
@@ -4122,6 +4346,7 @@
       }
 
       window.saveSinglePlotSize = function(pid) {
+        if (typeof requireAdmin === 'function' && !requireAdmin('update plot size')) return;
         const inp = document.getElementById('inline-edit-sqft');
         const val = Number(inp?.value || 0);
         if (!val || val < 100) { showToast('Valid Sq.Ft. size enter karein'); return; }
@@ -4134,6 +4359,7 @@
       };
 
       window.openLegendEditor = function() {
+        if (typeof requireAdmin === 'function' && !requireAdmin('edit plot legend & sizes')) return;
         const modal = document.getElementById('legend-editor-modal');
         const rowsWrap = document.getElementById('le-legend-rows');
         const selPlot = document.getElementById('le-single-plot-id');
@@ -4310,11 +4536,13 @@
       }
 
       applySavedSizesToLayout();
+      if (typeof applyRolePermissions === 'function') applyRolePermissions();
     })();
   </script>
 
   <script>
     window.updateCustomPlotSize = function(idx) {
+      if (typeof requireAdmin === 'function' && !requireAdmin('update plot size')) return;
       const inp = document.getElementById('c-inline-edit-sqft');
       const val = Number(inp?.value || 0);
       if (!val || val < 100) { showToast('Valid Sq.Ft. size enter karein'); return; }
