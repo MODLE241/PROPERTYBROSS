@@ -1169,6 +1169,22 @@
         </div>
       </div>
 
+      <div class="card-dark rounded-2xl p-4 border border-[#75020f] flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-sm">
+        <div class="space-y-0.5">
+          <div class="font-black text-amber-300 flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Live Client Sync &amp; Publish
+          </div>
+          <p class="text-xs text-slate-300">Same browser me changes turant sync hote hain. Doosre device par clients ko dikhane ke liye <strong>Download Live Client HTML</strong> karein ya apna Firebase RTDB JSON URL daalein.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="pb-cloud-sync-url" type="url" placeholder="Optional Firebase RTDB .json URL" class="w-56 sm:w-64 px-3 py-2 rounded-lg bg-[#19171b] border border-[#51080d] text-xs text-white placeholder-slate-400">
+          <button id="btn-save-cloud-sync" type="button" class="px-3 py-2 rounded-lg bg-[#2b0307] hover:bg-[#51080d] border border-[#75020f] text-amber-300 text-xs font-bold">Connect Sync</button>
+          <button id="btn-publish-client-html" type="button" class="px-3.5 py-2 rounded-lg btn-crimson text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i> Download Live Client HTML
+          </button>
+        </div>
+      </div>
+
       <div class="card-dark rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
@@ -1398,6 +1414,7 @@
         const map = {};
         PLOTS.forEach(p => { map[p.id] = p.status || 'Available'; });
         localStorage.setItem('pb_web_statuses_v1', JSON.stringify(map));
+        if (typeof notifyLiveSync === 'function') notifyLiveSync();
       } catch (e) {}
     }
 
@@ -2066,6 +2083,10 @@
       if (rt > 0) params.set('rate', String(rt));
       if (soldIds.length) params.set('sold', soldIds.join(','));
       if (pendIds.length) params.set('pend', pendIds.join(','));
+      try {
+        const cs = localStorage.getItem('pb_raj_custom_sizes_v1');
+        if (cs && cs.length > 2 && cs.length < 6000) params.set('sizes', cs);
+      } catch (e) {}
       const base = window.location.protocol.startsWith('http')
         ? (window.location.origin + window.location.pathname)
         : 'https://your-site-url.netlify.app/';
@@ -2120,8 +2141,11 @@
       const params = new URLSearchParams(raw);
       const rt = Number(params.get('rate')) || 0;
       if (rt > 0) {
+        const rateTxt = '₹' + rt.toLocaleString('en-IN') + '/sq.ft.';
         document.getElementById('buyer-rate-input').value = rt;
-        document.getElementById('active-rate-badge').textContent = '₹' + rt.toLocaleString('en-IN') + '/sq.ft.';
+        document.getElementById('active-rate-badge').textContent = rateTxt;
+        const ro = document.getElementById('active-rate-readonly-val');
+        if (ro) ro.textContent = rateTxt;
         try { localStorage.setItem('pb_web_rate_v1', String(rt)); } catch (e) {}
       }
       const soldSet = new Set((params.get('sold') || '').split(',').filter(Boolean));
@@ -2131,6 +2155,14 @@
           if (soldSet.has(p.id)) p.status = 'Sold';
           else if (pendSet.has(p.id)) p.status = 'Pending';
         });
+        saveWebStatuses();
+      }
+      const sizesParam = params.get('sizes');
+      if (sizesParam) {
+        try {
+          JSON.parse(sizesParam);
+          localStorage.setItem('pb_raj_custom_sizes_v1', sizesParam);
+        } catch (e) {}
       }
       const plotParam = params.get('plot');
       if (plotParam && PLOTS.some(p => p.id === plotParam)) {
@@ -2288,6 +2320,7 @@
       const ro = document.getElementById('active-rate-readonly-val');
       if (ro) ro.textContent = rateText;
       renderMap();
+      if (typeof notifyLiveSync === 'function') notifyLiveSync();
       showToast(`Applied ₹${rt}/sq.ft. to all ${PLOTS.length} plots!`);
     }
 
@@ -2299,8 +2332,11 @@
     try {
       const savedRate = localStorage.getItem('pb_web_rate_v1');
       if (savedRate) {
+        const rateTxt = '₹' + Number(savedRate).toLocaleString('en-IN') + '/sq.ft.';
         document.getElementById('buyer-rate-input').value = savedRate;
-        document.getElementById('active-rate-badge').textContent = '₹' + Number(savedRate).toLocaleString('en-IN') + '/sq.ft.';
+        document.getElementById('active-rate-badge').textContent = rateTxt;
+        const ro = document.getElementById('active-rate-readonly-val');
+        if (ro) ro.textContent = rateTxt;
       }
     } catch (e) {}
 
@@ -4637,6 +4673,171 @@
         });
       }
 
+
+    // =========================================================
+    // LIVE CLIENT SYNC ENGINE (CROSS-TAB + PUBLISHED HTML + CLOUD)
+    // =========================================================
+    const PB_SYNC_CHANNEL = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('pb_live_sync_v1') : null;
+    const PB_CLOUD_URL_KEY = 'pb_cloud_sync_url_v1';
+
+    async function collectFullAppSnapshot() {
+      const snap = {
+        publishedAt: Date.now(),
+        rate: localStorage.getItem('pb_web_rate_v1') || '',
+        statuses: localStorage.getItem('pb_web_statuses_v1') || '',
+        customSizes: localStorage.getItem('pb_raj_custom_sizes_v1') || '',
+        listings: (typeof brokerListings !== 'undefined') ? brokerListings : [],
+        brochures: (typeof customBrochures !== 'undefined') ? customBrochures : []
+      };
+      return snap;
+    }
+
+    async function hydrateFromSnapshot(snap, force = false) {
+      if (!snap || typeof snap !== 'object') return;
+      const lastHydrated = Number(localStorage.getItem('pb_last_hydrated_ts') || '0');
+      if (!force && snap.publishedAt && snap.publishedAt <= lastHydrated) return;
+      if (snap.rate) {
+        localStorage.setItem('pb_web_rate_v1', String(snap.rate));
+        const rateInp = document.getElementById('buyer-rate-input');
+        const rateBadge = document.getElementById('active-rate-badge');
+        const rateRO = document.getElementById('active-rate-readonly-val');
+        const txt = '₹' + Number(snap.rate).toLocaleString('en-IN') + '/sq.ft.';
+        if (rateInp) rateInp.value = snap.rate;
+        if (rateBadge) rateBadge.textContent = txt;
+        if (rateRO) rateRO.textContent = txt;
+      }
+      if (snap.statuses) {
+        localStorage.setItem('pb_web_statuses_v1', typeof snap.statuses === 'string' ? snap.statuses : JSON.stringify(snap.statuses));
+        if (typeof loadWebStatuses === 'function') loadWebStatuses();
+      }
+      if (snap.customSizes) {
+        localStorage.setItem('pb_raj_custom_sizes_v1', typeof snap.customSizes === 'string' ? snap.customSizes : JSON.stringify(snap.customSizes));
+        if (typeof applySavedSizesToLayout === 'function') applySavedSizesToLayout();
+      }
+      if (Array.isArray(snap.listings) && typeof saveBrokerListing === 'function') {
+        for (const item of snap.listings) { await saveBrokerListing(item); }
+        if (typeof loadBrokerListings === 'function') await loadBrokerListings();
+      }
+      if (Array.isArray(snap.brochures) && typeof saveCustomBrochure === 'function') {
+        for (const br of snap.brochures) { await saveCustomBrochure(br); }
+        if (typeof loadCustomBrochures === 'function') await loadCustomBrochures();
+      }
+      if (snap.publishedAt) localStorage.setItem('pb_last_hydrated_ts', String(snap.publishedAt));
+      if (typeof renderMap === 'function') renderMap();
+    }
+
+    function reloadLocalStateToUI() {
+      try {
+        const sr = localStorage.getItem('pb_web_rate_v1');
+        if (sr) {
+          const txt = '₹' + Number(sr).toLocaleString('en-IN') + '/sq.ft.';
+          const inp = document.getElementById('buyer-rate-input');
+          const b = document.getElementById('active-rate-badge');
+          const ro = document.getElementById('active-rate-readonly-val');
+          if (inp) inp.value = sr;
+          if (b) b.textContent = txt;
+          if (ro) ro.textContent = txt;
+        }
+        if (typeof loadWebStatuses === 'function') loadWebStatuses();
+        if (typeof applySavedSizesToLayout === 'function') applySavedSizesToLayout();
+        if (typeof loadBrokerListings === 'function') loadBrokerListings();
+        if (typeof loadCustomBrochures === 'function') loadCustomBrochures();
+        if (typeof loadCuItems === 'function') loadCuItems();
+        if (typeof renderMap === 'function') renderMap();
+      } catch (e) {}
+    }
+
+    let syncPushTimer = null;
+    function notifyLiveSync() {
+      if (PB_SYNC_CHANNEL) {
+        try { PB_SYNC_CHANNEL.postMessage({ type: 'pb_sync', ts: Date.now() }); } catch (e) {}
+      }
+      const cloudUrl = localStorage.getItem(PB_CLOUD_URL_KEY) || '';
+      if (cloudUrl && typeof isAdmin === 'function' && isAdmin()) {
+        clearTimeout(syncPushTimer);
+        syncPushTimer = setTimeout(async () => {
+          try {
+            const snap = await collectFullAppSnapshot();
+            await fetch(cloudUrl, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(snap)
+            });
+          } catch (e) {}
+        }, 600);
+      }
+    }
+    window.notifyLiveSync = notifyLiveSync;
+
+    if (PB_SYNC_CHANNEL) {
+      PB_SYNC_CHANNEL.onmessage = (ev) => {
+        if (ev && ev.data && ev.data.type === 'pb_sync') reloadLocalStateToUI();
+      };
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key && (e.key.startsWith('pb_web_') || e.key.startsWith('pb_raj_custom_sizes'))) {
+        reloadLocalStateToUI();
+      }
+    });
+
+    // Hydrate from embedded #pb-published-state on load (for distributed Live Client HTML)
+    (async () => {
+      try {
+        const el = document.getElementById('pb-published-state');
+        if (el && el.textContent.trim().length > 2) {
+          const snap = JSON.parse(el.textContent);
+          if (snap && snap.publishedAt) await hydrateFromSnapshot(snap, false);
+        }
+      } catch (e) {}
+      // Pull from Cloud Sync URL if configured
+      try {
+        const cloudUrl = localStorage.getItem(PB_CLOUD_URL_KEY) || '';
+        const urlInp = document.getElementById('pb-cloud-sync-url');
+        if (urlInp && cloudUrl) urlInp.value = cloudUrl;
+        if (cloudUrl && !(typeof isAdmin === 'function' && isAdmin())) {
+          const res = await fetch(cloudUrl);
+          if (res.ok) {
+            const snap = await res.json();
+            await hydrateFromSnapshot(snap, false);
+          }
+        }
+      } catch (e) {}
+    })();
+
+    const btnSaveCloud = document.getElementById('btn-save-cloud-sync');
+    if (btnSaveCloud) {
+      btnSaveCloud.addEventListener('click', async () => {
+        if (!requireAdmin('configure Cloud Sync')) return;
+        const val = (document.getElementById('pb-cloud-sync-url')?.value || '').trim();
+        if (!val) {
+          localStorage.removeItem(PB_CLOUD_URL_KEY);
+          showToast('Cloud Sync disconnected');
+          return;
+        }
+        localStorage.setItem(PB_CLOUD_URL_KEY, val);
+        notifyLiveSync();
+        showToast('Cloud Sync connected & pushed!');
+      });
+    }
+
+    const btnPublishHtml = document.getElementById('btn-publish-client-html');
+    if (btnPublishHtml) {
+      btnPublishHtml.addEventListener('click', async () => {
+        if (!requireAdmin('publish Live Client HTML')) return;
+        const snap = await collectFullAppSnapshot();
+        const clone = document.documentElement.cloneNode(true);
+        const stateEl = clone.querySelector('#pb-published-state');
+        if (stateEl) stateEl.textContent = JSON.stringify(snap);
+        const outHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'property_bros_live.html';
+        a.click();
+        showToast('Downloaded property_bros_live.html with all your updates!');
+      });
+    }
+
       applySavedSizesToLayout();
       if (typeof applyRolePermissions === 'function') applyRolePermissions();
     })();
@@ -4659,5 +4860,6 @@
       }
     };
   </script>
+<script id="pb-published-state" type="application/json">{}</script>
 </body>
 </html>
