@@ -2775,8 +2775,11 @@
 
     // Login sirf Gmail se hota hai (phone number se nahi)
     const GMAIL_REGEX = /^[a-z0-9._%+\-]+@gmail\.com$/i;
-    // Optional: sirf in Gmail IDs ko Admin login milega. Khaali [] = koi restriction nahi (sirf passcode).
-    const ADMIN_GMAILS = [];
+    // Sirf in Gmail IDs ko Admin login milega (+ Admin Passcode bhi chahiye).
+    const ADMIN_GMAILS = ['mindsetaisuccess@gmail.com'];
+    // true  = Clients koi bhi @gmail.com se login karke site visit book kar sakte hain (view-only).
+    // false = SIRF upar wale Gmail se hi login hoga, baaki sab block.
+    const CLIENT_LOGIN_OPEN = true;
     function isValidGmail(email) {
       return GMAIL_REGEX.test(String(email || '').trim());
     }
@@ -3040,6 +3043,10 @@
       const email = document.getElementById('login-email').value.trim().toLowerCase();
       if (name.length < 2 || !isValidGmail(email)) {
         showToast('Please enter your Name and a valid Gmail address (@gmail.com)');
+        return;
+      }
+      if (!CLIENT_LOGIN_OPEN && !ADMIN_GMAILS.map(x => x.toLowerCase()).includes(email)) {
+        showToast('Ye Gmail login ke liye allowed nahi hai');
         return;
       }
       if (selectedLoginRole === 'admin') {
