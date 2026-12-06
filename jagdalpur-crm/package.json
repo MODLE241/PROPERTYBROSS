@@ -1,0 +1,1 @@
+{"name":"jagdalpur-property-manager","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.mjs"},"engines":{"node":">=22"},"dependencies":{"@supabase/supabase-js":"2.98.0"}}
