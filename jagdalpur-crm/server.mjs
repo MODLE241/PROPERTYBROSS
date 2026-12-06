@@ -9,8 +9,9 @@ http.createServer(async(req,res)=>{
  res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('X-Frame-Options','DENY');
  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' "+new URL(url).origin+" "+new URL(url).origin.replace('https:','wss:')+"; img-src 'self' https: blob:; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'self'");
  if(req.method!=='GET'){res.writeHead(405).end();return}
- if(req.url==='/health'){res.writeHead(200).end('ok');return}
- if(req.url==='/config'){res.setHeader('Cache-Control','no-store');res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({url,key}));return}
- const f=files[req.url];if(!f){res.writeHead(404).end();return}
+ const pathname=new URL(req.url,'http://localhost').pathname;
+ if(pathname==='/health'){res.writeHead(200).end('ok');return}
+ if(pathname==='/config'){res.setHeader('Cache-Control','no-store');res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({url,key}));return}
+ const f=Object.hasOwn(files,pathname)?files[pathname]:null;if(!f){res.writeHead(404).end();return}
  try{res.writeHead(200,{'Content-Type':f[1]+'; charset=utf-8','Cache-Control':'no-cache'});res.end(await readFile(new URL(f[0],import.meta.url)))}catch{res.end()}
 }).listen(PORT,'0.0.0.0');
